@@ -2,12 +2,16 @@
 
 import streamlit as st
 import os
+import nest_asyncio
 from langchain_google_genai import GoogleGenerativeAIEmbeddings, ChatGoogleGenerativeAI
 from langchain_community.vectorstores import FAISS
 from langchain.chains.question_answering import load_qa_chain
 from langchain.prompts import PromptTemplate
 from pypdf import PdfReader
 from langchain.text_splitter import RecursiveCharacterTextSplitter
+
+# Apply the nest_asyncio patch
+nest_asyncio.apply()
 
 # --- Secure API Key Configuration for Streamlit Cloud ---
 # The API key is fetched from Streamlit's secrets management.
